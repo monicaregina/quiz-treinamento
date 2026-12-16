@@ -97,6 +97,7 @@ function projetar() {
   doc.head.append(css);
   doc.body.className="publico";
   desenharTela();
+  if (fase === "aberta") atualizarTempo();
   telaPublica.addEventListener("pagehide",()=>{
     if (controle.open) el("instrucao").textContent="Telão desconectado. Use Abrir telão para recuperar a projeção.";
   });
@@ -113,6 +114,7 @@ function prepararEnsaio() {
   fase="preparo";
   el("fase").textContent="Preparar partida";
   el("pergunta").textContent=equipes.join("  •  ");
+  delete el("tempo").dataset.faixa;
   el("tempo").textContent="";
   el("alternativas").replaceChildren();
   el("respostas").replaceChildren();
@@ -146,13 +148,18 @@ function mostrarControles() {
     return linha;
   }));
 }
+// As duas janelas usam a mesma faixa de tempo.
+function exibirTempo(elemento, s) {
+  elemento.textContent = s + " s";
+  elemento.dataset.faixa = s > 15 ? "normal" : s > 5 ? "atencao" : "urgente";
+}
 function atualizarTempo() {
   const s=segundos();
   if(!s) { fecharRodada(); return; }
-  el("tempo").textContent=s+" s";
+  exibirTempo(el("tempo"), s);
   if(conectada()){
     const contador=telaPublica.document.querySelector(".contador");
-    if(contador) contador.textContent=s+" s";
+    if(contador) exibirTempo(contador, s);
   }
 }
 function placar(i){
@@ -169,6 +176,7 @@ function fecharRodada(){
   if(fase!=="aberta")return;
   clearInterval(relogio);
   fase="fechada";
+  delete el("tempo").dataset.faixa;
   el("tempo").textContent="Encerrada";
   // Cada equipe ativa recebe no máximo um ponto por rodada.
   document.querySelectorAll("#respostas .equipe").forEach((linha,pos)=>{
@@ -192,6 +200,7 @@ function fecharRodada(){
 function mostrarFinal(){
   fase="final";
   el("fase").textContent="Resultado final";
+  delete el("tempo").dataset.faixa;
   el("tempo").textContent="";
   el("pergunta").textContent=(lideres.length===1?"Vitória de ":"Vitória compartilhada por ")+lideres.map(i=>equipes[i]).join(" • ");
   el("alternativas").replaceChildren();
