@@ -103,3 +103,15 @@ dialog button:hover{filter:brightness(1.3)}
  .cartao.certa,.cartao.errada,.cartao.ausente,.final h2,.ranking .ouro{animation:revelar .42s ease-out}
  @keyframes revelar{from{transform:translateY(8px) scale(.95);opacity:.55}to{transform:none;opacity:1}}
 }
+
+/* Avisos do cronômetro compartilhados pelo painel e pelo telão. */
+:is(#tempo,.contador)[data-faixa="normal"] { color:#57f5a1 }
+:is(#tempo,.contador)[data-faixa="atencao"] { color:#ffda55 }
+:is(#tempo,.contador)[data-faixa="urgente"] { color:#ff727f; background:#430e22 }
+#tempo[data-faixa] { padding:.28em .55em; border-radius:8px }
+@media (prefers-reduced-motion:no-preference) {
+  [data-faixa="urgente"] { animation:pulsoTempo 1s ease-in-out infinite }
+  @keyframes pulsoTempo {
+    50% { transform:scale(1.07); box-shadow:0 0 18px #ff425990 }
+  }
+}
