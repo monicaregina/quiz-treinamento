@@ -1,0 +1,17 @@
+{
+  "description": "Trava da tripulação Hangar Dev: bloqueia merge, deploy, push na main e apagar à força.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/trava.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

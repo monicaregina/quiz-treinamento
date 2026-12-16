@@ -20,3 +20,19 @@
 13. Só o sistema atualiza o placar. Cada acerto vale 1 ponto. Erro ou falta de resposta vale 0. O multiplicador controla o avanço para a próxima rodada.
 14. Respeite as permissões da seção 4 do PRD. Guarde apenas os dados previstos no mapa, sem cadastro individual nem histórico de resultados.
 15. Se forem necessárias credenciais, mantenha chaves, senhas e tokens no arquivo `.env` do servidor, fora do código, do navegador e do Git.
+
+## Tripulação de IA (plano de voo)
+
+
+
+Você (Codex) é o piloto: planeja com a pessoa e implementa.
+
+1. Antes de implementar: mostre um plano com objetivo, o que precisa funcionar pra estar pronto e entregas pequenas. Espere a aprovação da pessoa.
+2. Trabalhe sempre numa branch (pista de teste), nunca direto na main.
+3. Implemente uma entrega por vez e grave cada uma com um commit de mensagem clara.
+4. Ao terminar: avise a pessoa que está pronto pra revisão independente (feita numa conversa nova).
+5. Revisão aprovada: avise a pessoa. Merge e deploy são dela.
+6. Depois do merge, quando a pessoa pedir o registro: atualize docs/HISTORICO.md (e docs/LICOES.md se houve aprendizado), escrevendo a partir do que entrou no código, não do plano.
+
+Pode fazer push só da branch de trabalho, pra abrir o PR. Nunca faça merge, deploy ou push na main.
+A trava em .codex/hooks/trava.js bloqueia esses comandos.
