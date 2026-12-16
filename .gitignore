@@ -1,0 +1,15 @@
+# Configurações locais que podem conter credenciais
+.env
+.env.*
+!.env.example
+
+# Dependências instaladas pelo Node.js
+node_modules/
+
+# Arquivos de diagnóstico e do sistema operacional
+*.log
+.DS_Store
+Thumbs.db
+
+# Diário de aprendizagem local
+/docs/MISSAO-01.md
